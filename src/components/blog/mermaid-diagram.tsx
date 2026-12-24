@@ -9,10 +9,10 @@ let mermaidReady = false;
 
 function ensureMermaid(theme: "dark" | "neutral") {
     if (mermaidReady) {
-        mermaid.initialize({ theme, startOnLoad: false, securityLevel: "loose" });
+        mermaid.initialize({ theme, startOnLoad: false, securityLevel: "strict" });
         return;
     }
-    mermaid.initialize({ theme, startOnLoad: false, securityLevel: "loose" });
+    mermaid.initialize({ theme, startOnLoad: false, securityLevel: "strict" });
     mermaidReady = true;
 }
 
