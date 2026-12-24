@@ -2,6 +2,7 @@
   "name": "aykansal-portfolio",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@12.25.1",
   "author": {
     "name": "aykansal",
     "url": "https://aykansal.com"
