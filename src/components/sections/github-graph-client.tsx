@@ -100,7 +100,7 @@ export function GitHubGraphClient({ yearData, availableYears }: GitHubGraphClien
     const data = yearData[activeYear];
     const { cells, totalColumns, monthLabels } = useMemo(
         () => buildGrid(data.contributions),
-        [activeYear, data.contributions],
+        [data.contributions],
     );
 
     useEffect(() => {
