@@ -1,6 +1,6 @@
-// Markdown element overrides use loose props from react-markdown.
-// @ts-nocheck
-import type { ReactNode } from "react";
+// Custom renderers for Markdown elements and embedded showcase tags.
+import type { Components } from "react-markdown";
+import type { ComponentProps, ReactNode } from "react";
 import { BLOG_BLOCK_TAGS } from "@/lib/rehype-fix-blog-html";
 import { CustomGif } from "@/components/blog/custom-gif";
 import { CustomImage } from "@/components/blog/custom-image";
@@ -18,7 +18,18 @@ function codeText(children: ReactNode): string {
     return String(children ?? "").replace(/\n$/, "");
 }
 
-export const blogMarkdownComponents = {
+type BlogMarkdownComponents = Omit<Components, "image"> & {
+    gif: (props: ComponentProps<typeof CustomGif>) => ReactNode;
+    image: (props: ComponentProps<typeof CustomImage>) => ReactNode;
+    threeplacesshowcase: () => ReactNode;
+    paintmixingshowcase: () => ReactNode;
+    prekeysshowcase: () => ReactNode;
+    doubleratchetshowcase: () => ReactNode;
+    securitybannershowcase: () => ReactNode;
+    encryptionendsshowcase: () => ReactNode;
+};
+
+export const blogMarkdownComponents: BlogMarkdownComponents = {
     h1: ({ children }) => (
         <h1 className="font-space text-2xl font-bold tracking-tight text-text-primary mt-8 mb-4">
             {children}
@@ -136,10 +147,8 @@ export const blogMarkdownComponents = {
             </code>
         );
     },
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    gif: (props: any) => <CustomGif {...props} />,
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    image: (props: any) => <CustomImage {...props} />,
+    gif: (props) => <CustomGif {...props} />,
+    image: (props: ComponentProps<typeof CustomImage>) => <CustomImage {...props} />,
     threeplacesshowcase: () => <ThreePlacesShowcase />,
     paintmixingshowcase: () => <PaintMixingShowcase />,
     prekeysshowcase: () => <PrekeysShowcase />,

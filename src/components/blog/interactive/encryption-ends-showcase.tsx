@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "@/lib/motion";
-import { HugeiconsIcon } from "@hugeicons/react";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import {
     CloudIcon,
     SmartPhone01Icon,
@@ -14,7 +14,7 @@ import {
 interface BreachPoint {
     id: string;
     title: string;
-    icon: any;
+    icon: IconSvgElement;
     color: string;
     borderClass: string;
     bgClass: string;

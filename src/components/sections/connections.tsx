@@ -3,7 +3,7 @@
 import { useRef, useState, useEffect, useCallback, type ComponentType, type SVGProps } from "react";
 import { motion } from "@/lib/motion";
 import { useTheme } from "next-themes";
-import { GitHubDark, GitHubLight, LinkedIn, XDark, XLight, CalcomDark, CalcomLight, Gmail } from "@ridemountainpig/svgl-react";
+import { GitHubDark, GitHubLight, LinkedIn, XDark, XLight, CalcomDark, CalcomLight } from "@ridemountainpig/svgl-react";
 import { SOCIAL } from "@/config/links";
 
 const ease = [0.16, 1, 0.3, 1] as const;
